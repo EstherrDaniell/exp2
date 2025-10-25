@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Home Tuition Requests — Generator</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px; --gap:16px;
+      font-family: Inter, Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071124 0%, #071829 60%);color:#e6eef6}
+    .wrap{max-width:1100px;margin:28px auto;padding:24px;}
+
+    header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+    header h1{font-size:20px;margin:0}
+    header p{margin:0;color:var(--muted);font-size:13px}
+
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    @media (max-width:960px){.grid{grid-template-columns:1fr}}
+
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(2,6,23,0.7)}
+
+    form .row{display:flex;gap:12px;margin-bottom:12px}
+    form .row .col{flex:1}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type="text"], input[type="email"], input[type="tel"], textarea, select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit;font-size:14px}
+    textarea{min-height:90px;resize:vertical}
+
+    .subjects{display:flex;flex-wrap:wrap;gap:8px}
+    .subjects button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:999px;color:var(--muted);cursor:pointer;font-size:13px}
+    .subjects button.active{border-color:var(--accent);color:#03261a;background:linear-gradient(90deg, rgba(110,231,183,0.14), rgba(110,231,183,0.06))}
+
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--accent);color:#012216}
+    .btn-muted{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    .list{display:grid;gap:12px}
+    .card{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02);display:flex;gap:12px;align-items:flex-start}
+    .avatar{width:54px;height:54px;border-radius:8px;background:linear-gradient(135deg,#0b3a2b,#063a4a);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    .meta{flex:1}
+    .meta h3{margin:0;font-size:15px}
+    .meta p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .chip{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:12px;color:var(--muted)}
+
+    .controls{display:flex;gap:8px}
+    .small{padding:6px 8px;font-size:13px}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Home Tuition Request Generator</h1>
+        <p>Create and preview tuition requests — copy, export, or share them.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title" style="margin-top:0">New Tuition Request</h2>
+        <form id="requestForm">
+          <div class="row">
+            <div class="col">
+              <label for="studentName">Student name</label>
+              <input id="studentName" name="studentName" type="text" placeholder="e.g. Arjun Kumar" required />
+            </div>
+            <div class="col">
+              <label for="age">Age / Grade</label>
+              <input id="age" name="age" type="text" placeholder="e.g. 13 / 8th Grade" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label for="contact">Contact (phone or email)</label>
+              <input id="contact" name="contact" type="text" placeholder="Phone or email" />
+            </div>
+            <div class="col">
+              <label for="city">City / Locality</label>
+              <input id="city" name="city" type="text" placeholder="e.g. Coimbatore" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label>Subjects</label>
+            <div class="subjects" id="subjects">
+              <button type="button">Maths</button>
+              <button type="button">Physics</button>
+              <button type="button">Chemistry</button>
+              <button type="button">Biology</button>
+              <button type="button">English</button>
+              <button type="button">Computer Science</button>
+              <button type="button">Hindi</button>
+              <button type="button">SST</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label for="days">Preferred days / time</label>
+              <input id="days" name="days" type="text" placeholder="e.g. Mon/Wed/Fri evenings" />
+            </div>
+            <div class="col">
+              <label for="budget">Budget (monthly)</label>
+              <input id="budget" name="budget" type="text" placeholder="e.g. ₹3000 - ₹5000" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label for="notes">Additional notes</label>
+            <textarea id="notes" name="notes" placeholder="Any other info (board, topics to focus on, in-person/online, etc.)"></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Generate Request</button>
+            <button class="btn btn-muted" type="button" id="clear">Clear form</button>
+            <div style="margin-left:auto;color:var(--muted);font-size:13px">Preview appears right →</div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel">
+        <h2 style="margin-top:0">Generated Requests</h2>
+        <div style="margin:8px 0 12px;display:flex;gap:8px;align-items:center">
+          <button id="exportJson" class="btn btn-muted small">Export JSON</button>
+          <button id="copyAll" class="btn btn-muted small">Copy all</button>
+          <button id="clearAll" class="btn btn-muted small">Clear all</button>
+        </div>
+
+        <div id="list" class="list" aria-live="polite">
+          <!-- generated cards appear here -->
+        </div>
+      </aside>
+    </div>
+
+    <footer>Tip: click a subject to toggle it. Generated requests are local to this page (not saved to a server).</footer>
+  </div>
+
+  <script>
+    // Basic interactive logic — single-file, no frameworks.
+    const subjectsEl = document.getElementById('subjects');
+    subjectsEl.addEventListener('click', e => {
+      if(e.target.tagName === 'BUTTON'){
+        e.target.classList.toggle('active');
+      }
+    });
+
+    const form = document.getElementById('requestForm');
+    const list = document.getElementById('list');
+    const clearBtn = document.getElementById('clear');
+    const exportBtn = document.getElementById('exportJson');
+    const copyAllBtn = document.getElementById('copyAll');
+    const clearAllBtn = document.getElementById('clearAll');
+
+    let requests = [];
+
+    function makeInitials(name){
+      if(!name) return 'NA';
+      return name.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
+    }
+
+    function render(){
+      list.innerHTML='';
+      requests.slice().reverse().forEach((r, idx)=>{
+        const node = document.createElement('div'); node.className='card';
+        node.innerHTML = `
+          <div class="avatar">${makeInitials(r.studentName)}</div>
+          <div class="meta">
+            <h3>${escapeHtml(r.studentName || 'Unnamed')}</h3>
+            <p>${escapeHtml(r.age || '')} • ${escapeHtml(r.city || '')} • ${escapeHtml(r.contact || '')}</p>
+            <div class="chips">${r.subjects.map(s=>`<span class="chip">${escapeHtml(s)}</span>`).join('')}</div>
+            <div style="margin-top:8px;color:var(--muted);font-size:13px">${escapeHtml(r.days || '')} · ${escapeHtml(r.budget || '')}</div>
+            <div style="margin-top:8px;color:var(--muted);font-size:13px">${escapeHtml(r.notes || '')}</div>
+          </div>
+          <div class="controls">
+            <button class="btn btn-muted small" data-action="copy" data-idx="${idx}">Copy</button>
+            <button class="btn btn-muted small" data-action="download" data-idx="${idx}">Download</button>
+            <button class="btn btn-muted small" data-action="delete" data-idx="${idx}">Delete</button>
+          </div>
+        `;
+        list.appendChild(node);
+      });
+    }
+
+    function escapeHtml(str){
+      if(!str) return '';
+      return str.replace(/[&<>\"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]; });
+    }
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      const selected = Array.from(subjectsEl.querySelectorAll('button.active')).map(b=>b.textContent.trim());
+      const req = {
+        studentName: data.get('studentName')||'',
+        age: data.get('age')||'',
+        contact: data.get('contact')||'',
+        city: data.get('city')||'',
+        subjects: selected,
+        days: data.get('days')||'',
+        budget: data.get('budget')||'',
+        notes: data.get('notes')||''
+      };
+      requests.push(req);
+      render();
+      form.reset();
+      subjectsEl.querySelectorAll('button.active').forEach(b=>b.classList.remove('active'));
+    });
+
+    list.addEventListener('click', e=>{
+      const btn = e.target.closest('button');
+      if(!btn) return;
+      const action = btn.dataset.action;
+      const idx = Number(btn.dataset.idx);
+      const realIdx = requests.length - 1 - idx; // because we render reversed
+      if(action === 'copy'){
+        navigator.clipboard.writeText(JSON.stringify(requests[realIdx], null, 2)).then(()=>{
+          btn.textContent = 'Copied!'; setTimeout(()=>btn.textContent='Copy',1200);
+        }).catch(()=>{alert('Copy failed — allow clipboard access.')});
+      } else if(action === 'download'){
+        const blob = new Blob([JSON.stringify(requests[realIdx], null, 2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = (requests[realIdx].studentName||'request') + '.json';
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      } else if(action === 'delete'){
+        if(confirm('Delete this request?')){ requests.splice(realIdx,1); render(); }
+      }
+    });
+
+    clearBtn.addEventListener('click', ()=>{ form.reset(); subjectsEl.querySelectorAll('button.active').forEach(b=>b.classList.remove('active')); });
+
+    exportBtn.addEventListener('click', ()=>{
+      if(requests.length===0){ alert('No requests to export'); return; }
+      const blob = new Blob([JSON.stringify(requests, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'tuition-requests.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    copyAllBtn.addEventListener('click', ()=>{
+      if(requests.length===0){ alert('No requests to copy'); return; }
+      navigator.clipboard.writeText(JSON.stringify(requests, null, 2)).then(()=>alert('All requests copied to clipboard'))
+      .catch(()=>alert('Copy failed — allow clipboard access.'));
+    });
+
+    clearAllBtn.addEventListener('click', ()=>{
+      if(!confirm('Clear all generated requests?')) return; requests = []; render();
+    });
+
+    // small UX: allow pressing Enter on subject buttons to toggle
+    subjectsEl.querySelectorAll('button').forEach(b=>{ b.addEventListener('keydown', ev=>{ if(ev.key==='Enter' || ev.key===' ') { ev.preventDefault(); b.click(); } }); });
+
+    // initial render
+    render();
+  </script>
+</body>
+</html>
